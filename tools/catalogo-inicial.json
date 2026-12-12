@@ -245,5 +245,77 @@
       "/img/productos/perla/3.jpg"
     ],
     "descripcion": "Un racimo de perlas que se posa en el puño como si siempre hubiera estado ahí. Clásica sin ser previsible, prolija sin ser rígida: la pieza que acomoda cualquier camisa y te acompaña del almuerzo al after."
+  },
+  {
+    "slug": "corbata-carmin",
+    "nombre": "Carmín",
+    "categoria_id": "corbatas",
+    "precio": 1200,
+    "stock": 10,
+    "activo": true,
+    "destacado": false,
+    "imagenes": [
+      "/img/productos/corbata-carmin/1.jpg",
+      "/img/productos/corbata-carmin/2.jpg",
+      "/img/productos/corbata-carmin/3.jpg"
+    ],
+    "descripcion": "Un rojo franco salpicado de topos marfil. La corbata que convierte una camisa clásica en una declaración, sin pedir permiso. Para quien no le tiene miedo a destacar."
+  },
+  {
+    "slug": "corbata-musa",
+    "nombre": "Musa",
+    "categoria_id": "corbatas",
+    "precio": 1300,
+    "stock": 10,
+    "activo": true,
+    "destacado": false,
+    "imagenes": [
+      "/img/productos/corbata-musa/1.jpg",
+      "/img/productos/corbata-musa/2.jpg"
+    ],
+    "descripcion": "Una obra pictórica llevada al cuello: trazos de carmín, violeta y azul profundo que se cruzan como un vitral. Para quien entiende que vestirse también es componer."
+  },
+  {
+    "slug": "corbata-escocia",
+    "nombre": "Escocia",
+    "categoria_id": "corbatas",
+    "precio": 1300,
+    "stock": 10,
+    "activo": true,
+    "destacado": false,
+    "imagenes": [
+      "/img/productos/corbata-escocia/1.jpg",
+      "/img/productos/corbata-escocia/2.jpg"
+    ],
+    "descripcion": "Un tartán clásico en negro con líneas verde oliva y crema. Pieza versátil que viste tanto una camisa blanca con jean como una militar con pantalón sastre. Para los días en que querés sumar carácter sin esforzarte."
+  },
+  {
+    "slug": "corbata-oliva",
+    "nombre": "Oliva",
+    "categoria_id": "corbatas",
+    "precio": 1200,
+    "stock": 10,
+    "activo": true,
+    "destacado": false,
+    "imagenes": [
+      "/img/productos/corbata-oliva/1.jpg",
+      "/img/productos/corbata-oliva/2.jpg",
+      "/img/productos/corbata-oliva/3.jpg"
+    ],
+    "descripcion": "Rayas diagonales en verde oliva, crema y un rosa inesperado que la hace única. Tiene aire preppy sin perder frescura: queda igual de bien con una musculosa y jean que con una camisa amarilla y pantalón sastre."
+  },
+  {
+    "slug": "corbata-vitral",
+    "nombre": "Vitral",
+    "categoria_id": "corbatas",
+    "precio": 1200,
+    "stock": 10,
+    "activo": true,
+    "destacado": false,
+    "imagenes": [
+      "/img/productos/corbata-vitral/1.jpg",
+      "/img/productos/corbata-vitral/2.jpg"
+    ],
+    "descripcion": "Un fondo azul noche atravesado por ondas doradas que enmarcan hojas en mostaza, celeste y verde. Como mirar un vitral a contraluz. La pieza para los looks que no le piden nada a nadie: campera de cuero y jean o musculosa blanca y pantalón sastre."
   }
 ]
