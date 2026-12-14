@@ -100,6 +100,35 @@ async function crearAdmin() {
   console.log(`[arranque] Usuario del panel listo: ${rows[0].email}`);
 }
 
+async function reemplazarFotosCorbatas() {
+  // One-shot: reemplaza las fotos de 5 corbatas por una sola foto nueva.
+  // Idempotente: si la base ya tiene exactamente una imagen con la URL
+  // esperada para ese slug, no hace nada. Si no, borra todas y reinserta.
+  const objetivos = ['corbata-carmin','corbata-musa','corbata-escocia','corbata-oliva','corbata-vitral'];
+  let cambios = 0;
+  for (const slug of objetivos) {
+    const { rows: pr } = await db.query(`select id, nombre from productos where slug = $1`, [slug]);
+    if (!pr.length) continue;
+    const prodId = pr[0].id;
+    const nombre = pr[0].nombre;
+    const urlNueva = `/img/productos/${slug}/1.jpg`;
+
+    const { rows: actual } = await db.query(
+      `select url from producto_imagenes where producto_id = $1 order by orden`,
+      [prodId]);
+    if (actual.length === 1 && actual[0].url === urlNueva) continue;
+
+    await db.transaccion(async cli => {
+      await cli.query(`delete from producto_imagenes where producto_id = $1`, [prodId]);
+      await cli.query(
+        `insert into producto_imagenes (producto_id, url, alt, orden) values ($1,$2,$3,0)`,
+        [prodId, urlNueva, nombre]);
+    });
+    cambios++;
+  }
+  if (cambios > 0) console.log(`[arranque] Fotos de corbatas reemplazadas: ${cambios}`);
+}
+
 async function asignarPreciosCubrebotones() {
   // Precio final de cubrebotones: $1800 el par (set x2).
   // Idempotente: solo actualiza si el precio actual sigue siendo el
@@ -325,6 +354,7 @@ async function preparar() {
     await sincronizarDescripciones();
     await corregirDescripcionesSeed();
     await sincronizarPrecioStockInicial();
+    await reemplazarFotosCorbatas();
     await asignarPreciosCubrebotones();
     await asignarPreciosCorbatas();
     estado.ok = true;
